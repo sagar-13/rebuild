@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
  const page=await context.newPage();
  try{
  await page.goto('http://127.0.0.1:4173/');
- await page.getByRole('button',{name:'Create your own plan'}).click();
+ await page.getByRole('button',{name:'Create my own plan'}).click();
  await page.getByRole('heading',{name:'Create with AI'}).waitFor();
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.screenshot({path:'../rebuild-ai-mobile.png'});

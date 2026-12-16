@@ -38,3 +38,20 @@ Browser scripts: start the production preview, then run `node tests/smoke.cjs` i
 - Headless Chromium mobile AI onboarding test: PASS (first-use dashboard shortcut, clipboard, prompt schema, example download, preview/confirmation, fenced JSON import, persistence, no horizontal overflow).
 - Existing smoke test: PASS (workout logging, timer, history, import preserving history, persistence, service worker and offline).
 - Mobile Create with AI screenshot inspected; iOS Safari clipboard and PWA installation still not tested.
+
+## v0.5 follow-up
+
+- TypeScript/Vite multi-page production build: PASS; app root remains unchanged.
+- Model tests: 10/10 PASS.
+- Landing and onboarding Chromium browser test: PASS (desktop and mobile overflow, image availability, FAQ toggles, navigation to app, setup persists after choice, unfinished setup reappears, existing saved user bypasses setup, import dialog shortcut).
+- Existing AI and workout smoke tests: PASS (onboarding choices, clipboard, JSON, logging, rest timer, history preservation, service worker, offline reload).
+- Product screenshots captured from a fresh synthetic local example; desktop/mobile landing and first-run screen reviewed visually. Real iOS Safari remains untested.
+- The workspace cannot authenticate to GitHub because GitHub API access is blocked; no push was performed here.
+
+## v0.6 follow-up
+
+- TypeScript and production build: PASS; all 10 model tests PASS.
+- Fresh neutral demo has no introduction phase or injury-specific exercise flags. Custom imported phase name and one-set cap display and affect actual logging; browser test PASS. Legacy introduction with no custom label/cap uses the previous defaults.
+- AI onboarding, clipboard/import, workout smoke, history/persistence, rest timers, offline shell, catalog and illustration tests PASS.
+- Landing images regenerated against the neutral example. Personal template exported separately outside the project and never added to the deployment.
+- Existing local state and active sessions remain unchanged on upgrade. Earlier public Git history is not rewritten; old app bundles are removed from the current Pages tree.

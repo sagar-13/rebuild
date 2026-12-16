@@ -2,18 +2,21 @@ import {programSchema,type Program} from './model.ts'
 
 // Small runnable example covering both reps and timed holds; not a complete training recommendation.
 export const sampleProgram:Program=programSchema.parse({
- schemaVersion:1,id:'my-example-program-v1',name:'Example workout',durationWeeks:6,sessionsPerWeek:2,introductionWeeks:1,
+ schemaVersion:1,id:'my-example-program-v1',name:'Example workout',durationWeeks:6,sessionsPerWeek:2,introductionWeeks:0,
  progression:{method:'double',weightIncreasePercent:[2.5,5],minimumStableSessions:2,requireNextDayCheck:true,maxPain:3},
  workouts:[{id:'A',name:'Workout A',exercises:[
-  {exerciseId:'bench-press',sets:2,reps:[8,12],restSeconds:90,rir:[2,4],progression:'double'},
+  {exerciseId:'bench-press',sets:3,reps:[8,12],restSeconds:90,rir:[2,4],progression:'double'},
+  {exerciseId:'leg-press',sets:2,reps:[10,15],restSeconds:90,rir:[2,4],progression:'double'},
   {exerciseId:'plank',sets:2,holdSeconds:20,restSeconds:45,progression:'manual'}
  ]},{id:'B',name:'Workout B',exercises:[
+  {exerciseId:'cable-row',sets:3,reps:[8,12],restSeconds:90,rir:[2,4],progression:'double'},
   {exerciseId:'leg-press',sets:2,reps:[10,15],restSeconds:90,rir:[2,4],progression:'double'},
   {exerciseId:'plank',sets:2,holdSeconds:20,restSeconds:45,progression:'manual'}
  ]}],
  exercises:{
   'bench-press':{name:'Dumbbell Bench Press',equipment:'Dumbbells and bench',instructions:['Use a comfortable range and control the lowering.'],visualId:'db-bench-press'},
-  'plank':{name:'Plank',equipment:'Mat',instructions:['Maintain a comfortable neutral trunk position.']},
+  'plank':{name:'Plank',equipment:'Mat',instructions:['Maintain a comfortable neutral trunk position.'],visualId:'plank'},
+  'cable-row':{name:'Seated Cable Row',equipment:'Cable machine',instructions:['Keep your torso steady and control the return.'],visualId:'seated-cable-row'},
   'leg-press':{name:'Leg Press',equipment:'Leg press machine',instructions:['Use a comfortable range with your back supported.'],visualId:'leg-press'}
  }
 })
@@ -32,9 +35,9 @@ Then design a realistic routine based on my answers. Prioritize adherence and ma
 After we agree on the plan, return ONLY a valid JSON program compatible with Rebuild, using this schema version 1 sample as the structure. Replace the sample's values and exercise choices with my own program. Do not output a backup or workout logs.
 
 Rules:
-- Use exactly these top-level keys: schemaVersion, id, name, durationWeeks, sessionsPerWeek, introductionWeeks, progression, workouts, exercises.
+- Required keys: schemaVersion, id, name, durationWeeks, sessionsPerWeek, progression, workouts, exercises. Optional keys: introductionWeeks, introductionLabel, introductionMaxSets.
 - schemaVersion must be 1. Use a unique string program id and unique workout ids; preserve stable exercise ids across future revisions for matching.
-- durationWeeks must be a positive integer, sessionsPerWeek 1–7, introductionWeeks a nonnegative integer no greater than durationWeeks.
+- durationWeeks must be a positive integer, sessionsPerWeek 1–7, introductionWeeks is optional (defaults to 0, no introduction). If the user wants an introductory phase, set introductionWeeks to a nonnegative integer no greater than durationWeeks, optionally set introductionLabel to a short phase name and introductionMaxSets to an integer from 1–20 (default 2). Do not include a phase unless appropriate for their plan.
 - progression.method must be "double"; weightIncreasePercent is an ascending pair between 0 and 20, minimumStableSessions 1–20, requireNextDayCheck a boolean, maxPain 0–10. Keep conservative defaults unless otherwise appropriate.
 - Every workout exerciseId must reference a key in exercises; no duplicate exercise IDs within one workout. Every workout needs at least one exercise.
 - Each prescription has sets (1–20), and exactly ONE of reps (ascending positive integer [min,max]) or holdSeconds (positive integer). Optional restSeconds 0–600, rir [min,max] integers 0–10, progression "double", "manual" or "none".
