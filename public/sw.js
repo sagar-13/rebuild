@@ -1,4 +1,4 @@
-const SHELL='rebuild-shell-v3';
+const SHELL='rebuild-shell-v4';
 const IMAGES='rebuild-exercise-images-v1';
 const scope=new URL('./',self.location.href);
 function isExercise(url){const u=new URL(url,scope);return u.origin===scope.origin&&u.pathname.startsWith(scope.pathname+'exercises/')&&u.pathname.endsWith('.webp')}

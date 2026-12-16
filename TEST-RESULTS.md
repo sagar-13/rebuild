@@ -30,3 +30,11 @@ Browser scripts: start the production preview, then run `node tests/smoke.cjs` i
 - Catalog browser test: PASS (search, mobile layout, technique images, exact imported-name match, manual selection, 33 starter images cached and visible offline).
 - Mobile screenshot inspected. Actual iPhone/Safari installation remains untested.
 - Production preview served via launch.py on loopback only; no deployment or external git operations.
+
+## v0.4 follow-up
+
+- TypeScript + production build: PASS (raw JS ~784 kB, gzip ~181 kB).
+- Model tests: 10/10 PASS, including schema-validated AI sample and plain/fenced JSON parsing.
+- Headless Chromium mobile AI onboarding test: PASS (first-use dashboard shortcut, clipboard, prompt schema, example download, preview/confirmation, fenced JSON import, persistence, no horizontal overflow).
+- Existing smoke test: PASS (workout logging, timer, history, import preserving history, persistence, service worker and offline).
+- Mobile Create with AI screenshot inspected; iOS Safari clipboard and PWA installation still not tested.

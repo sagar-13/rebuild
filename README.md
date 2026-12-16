@@ -1,6 +1,6 @@
-# Rebuild — local MVP v0.3
+# Rebuild — local MVP v0.4
 
-A mobile-first training journal, designed around consistency, flexible programming and symptom-aware progression. No account, server database, analytics or external API. Nothing has been published.
+A mobile-first training journal, designed around consistency, flexible programming and symptom-aware progression. No account, server database, analytics or external API. The repository is designed for GitHub Pages as well as local use.
 
 ## Run it
 
@@ -51,7 +51,9 @@ Exercise data by [RepDB (repdb.co)](https://repdb.co). All 708 exercises and 1,2
 
 ## Import format
 
-See `src/program.ts` for the starter data or export the example template from Settings. The canonical format is defined in `src/model.ts`. Version 1 remains backward compatible. It has program settings, workout IDs and prescriptions, and exercise definitions keyed by exercise ID. Each prescription specifies either a rep range or holdSeconds, plus sets, optional restSeconds/RIR and progression choice (double/manual/none). Import a JSON object rather than a markdown code fence.
+The Program tab includes a Create with AI card with a copyable prompt, a previewable/downloadable sample JSON template, and a direct import shortcut. New users can access it from the Today dashboard. The prompt asks about their goals, schedule, equipment, experience, and optional restrictions before returning a schema-compatible JSON program. No AI integration, API keys or account is needed: users paste the prompt into their preferred AI assistant. Try example fills the confirmation dialog without changing the current plan until confirmed. The example illustrates the format rather than a complete training recommendation.
+
+See `src/program.ts` for the starter routine and `src/ai-template.ts` for the neutral sample and prompt. The canonical format is defined in `src/model.ts`. Version 1 remains backward compatible. It has program settings, workout IDs and prescriptions, and exercise definitions keyed by exercise ID. Each prescription specifies either a rep range or holdSeconds, plus sets, optional restSeconds/RIR and progression choice (double/manual/none). Import a JSON object or a single JSON Markdown code fence. Importing preserves existing workout history.
 
 ## Tests
 
@@ -64,6 +66,6 @@ Confirm the look and logging interactions, exercise selections and rehab schedul
 
 ## Publish to GitHub Pages (first-time setup)
 
-On a Mac authenticated as sagar-13, open Terminal in this extracted project and run `bash publish.command`. Review the PUBLIC repository notice and type PUBLISH if you agree. This creates a new public sagar-13/rebuild repository, pushes project source to main, then publishes the built app to gh-pages. It refuses to overwrite an existing repository. It uses the existing GitHub CLI session and never prints or copies credentials. The app runs under /rebuild/ using relative asset paths. Expected URL: https://sagar-13.github.io/rebuild/ (not live until deployment succeeds). The code and demo program are public; browser workout records are not included. Export a backup from the old local app and restore it on the new URL if necessary.
+On a Mac authenticated as sagar-13, open Terminal in this extracted project and run `bash publish.command`. Review the PUBLIC repository notice and type PUBLISH if you agree. This creates a new public sagar-13/rebuild repository, pushes project source to main, then publishes the built app to gh-pages. It refuses to overwrite an existing repository. It uses the existing GitHub CLI session and never prints or copies credentials. The app runs under /rebuild/ using relative asset paths. Site URL: https://sagar-13.github.io/rebuild/. The code and demo program are public; browser workout records are not included. Export a backup from the old local app and restore it on the new URL if necessary.
 
 The publication command is intentionally first-run only. Future releases can build locally with npm ci && npm run build, push source changes to main, then commit the updated dist files to the existing gh-pages branch (with .nojekyll). GitHub Pages automatically redeploys that branch.
