@@ -1,4 +1,4 @@
-# Rebuild — local MVP v0.6
+# Rebuild — local MVP v0.7
 
 A mobile-first training journal, designed around consistency, flexible programming and symptom-aware progression. No account, server database, analytics or external API. The repository is designed for GitHub Pages as well as local use.
 
@@ -24,7 +24,7 @@ Open http://127.0.0.1:4173. The archive stores illustration assets only once und
 
 ## Public welcome page and first-run setup
 
-- Share the landing page at `https://sagar-13.github.io/rebuild/welcome.html` once v0.6 is deployed. In local preview use `http://127.0.0.1:4173/welcome.html`.
+- Share the landing page at `https://sagar-13.github.io/rebuild/welcome.html` once v0.7 is deployed. In local preview use `http://127.0.0.1:4173/welcome.html`.
 - The app remains at the existing root URL, with the same origin, local storage key, and PWA start URL. No data migration is necessary.
 - The responsive landing page is a static Vite entry with actual screenshots from a synthetic local workout, a feature overview, three-step AI tutorial, privacy notes and FAQ. It has no tracking scripts or external font/CDN dependencies.
 - First-time users see a three-choice setup screen: Create my own plan, Explore the starter plan, or Import an existing plan. The AI and import choices route directly to the Program tab (import opens its dialog). Existing users with a valid saved state skip setup even if they don't have the new flag.
@@ -42,7 +42,7 @@ Open http://127.0.0.1:4173. The archive stores illustration assets only once und
 - A 12-hour minimum gate discourages immediate recovery entries; users should check the following day. One recovery response covers the entire session; per-joint tracking is deferred.
 - Rest timer starts on completed sets and uses a wall-clock deadline. It supports extension and dismissal; background vibration/notifications are not guaranteed.
 - Program import validates before confirmation. Session records snapshot their original program. Reusing an ID is treated as the same program for continuity; use a new ID if training changes substantially. No personal injury details are required. The schema accepts timed and manual exercises without requiring medical details.
-- Versioned localStorage, no cross-device sync, export/restore full backups. Restoring is destructive. Browser storage is not a secure vault and clearing site data can erase it. Do not use this as the only copy of important records.
+- Versioned localStorage, no cross-device sync, and full backups. Settings supports one-tap clipboard copy (with selectable-text fallback) and dated JSON download. Save the copied data in a private note or file. Backup status records when a backup was prepared, not whether you actually saved it. A reminder appears after the first completed workout if no backup has been prepared, or 30 days after the last one; dismiss for seven days. Restore accepts pasted text or a file, validates and previews the program, workout count, completed sets, recovery checks and active session before explicit replacement (no merging). New-device onboarding includes Restore backup. Browser storage is not a secure vault and clearing cookies/site data can erase records. Do not use this as the only copy of important records.
 - PWA manifest and service worker cache the production shell; service worker is disabled in development and file previews. Bump the cache version on major shell changes before eventual deployment.
 - History lists workouts and heaviest completed set by exercise. Not a volume or adherence analysis dashboard.
 

@@ -22,7 +22,7 @@ read -r -p 'Type PUBLISH to continue: ' confirm
 gh auth setup-git
 git init -b main
 git add .gitignore EXERCISE-IMAGE-LICENSE.md README.md TEST-RESULTS.md index.html launch.command launch.py publish.command package.json package-lock.json public src tests tsconfig.json vite.config.ts
-git -c user.name='Sagar Suri' -c user.email='sagar-13@users.noreply.github.com' commit -m 'Initial Rebuild v0.6 app'
+git -c user.name='Sagar Suri' -c user.email='sagar-13@users.noreply.github.com' commit -m 'Initial Rebuild v0.7 app'
 gh repo create "$repo" --public --description 'Local-first workout tracker and exercise library' --source=. --remote=origin --push
 # Publish a clean, independently versioned branch; no npm or workflow scope needed.
 stage="$(mktemp -d)"
@@ -33,7 +33,7 @@ cp -R public/exercises/. "$stage/exercises/"
 touch "$stage/.nojekyll"
 git -C "$stage" init -b gh-pages
 git -C "$stage" add .
-git -C "$stage" -c user.name='Sagar Suri' -c user.email='sagar-13@users.noreply.github.com' commit -m 'Deploy Rebuild v0.6'
+git -C "$stage" -c user.name='Sagar Suri' -c user.email='sagar-13@users.noreply.github.com' commit -m 'Deploy Rebuild v0.7'
 git -C "$stage" remote add origin "$target"
 git -C "$stage" push -u origin gh-pages
 gh api --method POST "repos/$repo/pages" -f build_type=legacy -f 'source[branch]=gh-pages' -f 'source[path]=/' --jq .html_url

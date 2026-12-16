@@ -55,3 +55,9 @@ Browser scripts: start the production preview, then run `node tests/smoke.cjs` i
 - AI onboarding, clipboard/import, workout smoke, history/persistence, rest timers, offline shell, catalog and illustration tests PASS.
 - Landing images regenerated against the neutral example. Personal template exported separately outside the project and never added to the deployment.
 - Existing local state and active sessions remain unchanged on upgrade. Earlier public Git history is not rewritten; old app bundles are removed from the current Pages tree.
+
+## v0.7 follow-up
+
+- TypeScript and production Vite build: PASS.
+- Added clipboard backup, backup date/reminders, onboarding restore path and two-step full-backup preview/confirmation. No automated tests were added or run at the user's request. Clipboard behavior in Safari and a full browser restore round trip are not verified.
+- Full-backup schema stays version 1, with optional backupMeta. Existing workout records and older backup formats remain readable; restore replaces local records, not merge.

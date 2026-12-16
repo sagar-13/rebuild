@@ -1,5 +1,5 @@
 import {Activity, ArrowRight, Dumbbell, ShieldCheck, Sparkles, Upload} from 'lucide-react'
-export type StartChoice='ai'|'starter'|'import'
+export type StartChoice='ai'|'starter'|'import'|'restore'
 export function Onboarding({onChoose}:{onChoose:(choice:StartChoice)=>void}){
  return <main className="onboard" aria-labelledby="welcome-title">
   <header className="onboard-top"><div className="onboard-brand"><span className="brand-mark"><Activity size={23}/></span> rebuild<span className="dot">.</span></div><a href="./welcome.html">About Rebuild <ArrowRight size={14}/></a></header>
@@ -10,7 +10,7 @@ export function Onboarding({onChoose}:{onChoose:(choice:StartChoice)=>void}){
     <button className="onboard-choice" onClick={()=>onChoose('starter')}><span className="onboard-icon"><Dumbbell size={23}/></span><span><strong>Explore the starter plan</strong><small>Try a small, illustrative two-workout example to get familiar with the tracker.</small></span><ArrowRight size={20}/></button>
     <button className="onboard-choice" onClick={()=>onChoose('import')}><span className="onboard-icon"><Upload size={23}/></span><span><strong>Import an existing plan</strong><small>Already have compatible workout JSON? Paste it or choose a file.</small></span><ArrowRight size={20}/></button>
    </div>
-   <div className="onboard-privacy"><ShieldCheck size={17}/> No account. Your workouts are stored on this device.</div>
+   <button className="text-button onboard-restore" onClick={()=>onChoose('restore')}>Already have a backup? Restore it <ArrowRight size={16}/></button><div className="onboard-privacy"><ShieldCheck size={19}/><span>No account. Workouts are stored on this device only. Clearing site data can erase them. Copy or download regular backups in Settings.</span></div>
   </section>
  </main>
 }

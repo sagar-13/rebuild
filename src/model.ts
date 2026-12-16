@@ -12,7 +12,7 @@ const checkSchema=z.object({pain:z.number().int().min(0).max(10).nullable(),rir:
 export type ExerciseCheck=z.infer<typeof checkSchema>
 const sessionSchema=z.object({id:z.string(),program:programSchema,workoutId:z.string(),startedAt:z.string(),completedAt:z.string().optional(),logs:z.record(z.array(setSchema)),checks:z.record(checkSchema).optional(),notes:z.string(),response:z.enum(['better','same','worse']).optional()}).superRefine((s,c)=>{if(!s.program.workouts.some(w=>w.id===s.workoutId))c.addIssue({code:'custom',message:'Invalid session workout'});if(!Number.isFinite(Date.parse(s.startedAt))||s.completedAt&&!Number.isFinite(Date.parse(s.completedAt)))c.addIssue({code:'custom',message:'Invalid date'})})
 export type Session=z.infer<typeof sessionSchema>
-export const stateSchema=z.object({version:z.literal(1),program:programSchema,history:z.array(sessionSchema),active:sessionSchema.nullable(),timer:z.object({ends:z.number(),duration:z.number()}).nullable(),unit:z.literal('lb')})
+export const stateSchema=z.object({version:z.literal(1),program:programSchema,history:z.array(sessionSchema),active:sessionSchema.nullable(),timer:z.object({ends:z.number(),duration:z.number()}).nullable(),unit:z.literal('lb'),backupMeta:z.object({lastExportAt:z.number().finite().positive().optional(),remindAfter:z.number().finite().positive().optional()}).optional()})
 export type State=z.infer<typeof stateSchema>
 export const blank=():SetLog=>({weight:null,reps:null,rir:null,pain:null,done:false})
 export function prescribedSets(program:Program,p:Prescription,completedSessions:number){return completedSessions<program.introductionWeeks*program.sessionsPerWeek?Math.min(program.introductionMaxSets??2,p.sets):p.sets}
